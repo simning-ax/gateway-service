@@ -40,8 +40,7 @@ WORKDIR /var/www
 
 COPY --from=builder /app /var/www
 
-RUN mkdir -p /var/www/logs \
-    && chown -R www-data:www-data /var/www/logs \
+RUN mkdir -p /var/www/logs && chown -R www-data:www-data /var/www/logs
 
 COPY docker/nginx/default.conf /etc/nginx/http.d/default.conf
 COPY docker/*.sh /
